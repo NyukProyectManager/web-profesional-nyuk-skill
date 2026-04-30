@@ -1,0 +1,54 @@
+Build a single-page landing site using React + TypeScript + Tailwind CSS + framer-motion + lucide-react. The entire page has a bg-black background and white text. Put everything in a single file `App.tsx`. 
+
+1. GLOBAL STYLES & FONTS
+Inject the following CSS via a <style> block inside a `GlobalStyles` component at the top of the app:
+- Import Google Font: `@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');`
+- Create `.font-instrument` class mapped to `'Instrument Serif', serif`.
+- Create a complex `.liquid-glass` class inside `@layer components`:
+  - `background: rgba(255, 255, 255, 0.01); background-blend-mode: luminosity; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border: none; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1); position: relative; overflow: hidden;`
+  - `.liquid-glass::before`: `content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.15) 20%, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.15) 80%, rgba(255, 255, 255, 0.45) 100%); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;`
+
+2. HERO SECTION
+- Full-screen container (`min-h-screen relative flex flex-col overflow-hidden`).
+- Background Video: absolute inset-0 w-full h-full object-cover object-bottom. 
+  URL: `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775656619/ascii-art_3_alpafc.mp4`
+- Video Fade Logic (Vanilla JS via refs, handle promises to prevent AbortErrors):
+  - On `canplay`: play video, animate opacity 0 -> 1 over 500ms using `requestAnimationFrame`. Use `.catch()` on `video.play()` to handle autoplay prevention.
+  - On `timeupdate`: when remaining time <= 0.55s, animate opacity from current to 0 over 500ms.
+  - On `ended`: set opacity 0, wait 100ms, reset currentTime to 0, play again, fade back to 1.
+- Navbar (z-20): `.liquid-glass` rounded-full pill. Left: Globe icon + "Asme" + links (Features, Pricing, About). Right: Sign Up text + Login `.liquid-glass` button.
+- Content (z-10, centered, translate-y up slightly):
+  - H1: "Know it then <em className='italic font-instrument'>all</em>." (text-7xl to 9xl).
+  - Email input: `.liquid-glass` pill with input and white ArrowRight submit button.
+  - Subtitle: "Stay updated with the latest news and insights..."
+  - Button: "Manifesto" (`.liquid-glass` rounded-full).
+- Footer icons: Instagram, Twitter, Globe in `.liquid-glass` circles.
+
+3. ABOUT SECTION
+- Framer motion `useInView` with `-100px` margin.
+- `bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.03)_0%,_transparent_70%)]`.
+- Label: "About Us" (animates up).
+- Heading: "Pioneering <em className='italic font-instrument text-white/60'>ideas</em> for <br/> minds that <em className='italic font-instrument text-white/60'>create, build, and inspire.</em>" (animates up).
+
+4. FEATURED VIDEO SECTION
+- Aspect-video rounded-3xl container, max-w-6xl. Animates up.
+- Video URL: `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775657354/ascii-art_4_ek1ne6.mp4` (muted, autoPlay, loop, playsInline).
+- Bottom overlay (z-10): Left side `.liquid-glass` card ("Our Approach" + text). Right side "Explore more" `.liquid-glass` button.
+
+5. BENTO PHILOSOPHY SECTION
+- Header: "Hi, we are <span className='font-instrument italic'>Asme!</span>", subtext, and "Let's Work Together" button.
+- Bento Grid Layout (grid-cols-1 lg:grid-cols-12, gap-4 lg:gap-5):
+  - All cards use `.liquid-glass rounded-[2rem]`. All inner content should be `relative z-10`.
+  - COL 1 (lg:col-span-4): "EXPERIENCE" tall card (h-[600px]). Contains a timeline of roles. Background video: `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775657766/ascii-art_5_yfojdf.mp4` (opacity-60, mix-blend-screen).
+  - COL 2 (lg:col-span-3, stacked):
+    - Top card: "TESTIMONIAL" by Maya Jensen. Background video: `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775658355/ascii-art_7_lgkjdp.mp4` (opacity-60, mix-blend-screen).
+    - Bottom card: "10M+" Secured for founders (centered). Background video: `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775658356/ascii-art_6_lfi08t.mp4` (opacity-60, mix-blend-screen). Add a radial dark gradient overlay behind the text.
+  - COL 3 (lg:col-span-5, stacked):
+    - Top card: "MY TOOL STACK" (h-[400px]). Map over an array of 10 lucide-react icons in a grid. Background video: `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775658355/ascii-art_8_vogbgm.mp4` (opacity-[0.35], mix-blend-screen, scale-110).
+    - Bottom card: "CONTACT" info (hi@asme.agency). Background video: `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775655141/ascii-animation_7_kfofea.mp4` (opacity-50, mix-blend-screen). ArrowUpRight icon in top right.
+
+6. SERVICES SECTION
+- Header: "What we do" and "Our services".
+- Grid of 2 cards (`grid-cols-1 md:grid-cols-2`). Cards are `.liquid-glass` with group-hover image scaling.
+- Card 1 (Strategy): Video `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775658710/ascii-art_9_o7yh7h.mp4`. Title "Research & Insight".
+- Card 2 (Craft): Video `https://res.cloudinary.com/dfs9kabdh/video/upload/v1775658709/ascii-art_10_mjyg4e.mp4`. Title "Design & Execution".

@@ -1,0 +1,73 @@
+name: Skill Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-skill:
+    runs-on: ubuntu-latest
+    name: Validate Skill Structure
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          echo "Checking required skill files..."
+          
+          required_files=(
+            "SKILL.md"
+            "MASTER-PROMPT.md"
+            "README.md"
+            "Agentic-SEO-Skill/SEO-SKILL.md"
+          )
+          
+          required_dirs=(
+            "prompt"
+            "animations"
+            "components-animations"
+            "text-animations"
+            "3d-scroll-website-skill-pack"
+            "Agentic-SEO-Skill"
+          )
+          
+          all_good=true
+          
+          for file in "${required_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "❌ Missing required file: $file"
+              all_good=false
+            else
+              echo "✅ Found: $file"
+            fi
+          done
+          
+          for dir in "${required_dirs[@]}"; do
+            if [ ! -d "$dir" ]; then
+              echo "❌ Missing required directory: $dir"
+              all_good=false
+            else
+              count=$(find "$dir" -name "*.md" | wc -l)
+              echo "✅ Found: $dir/ ($count .md files)"
+            fi
+          done
+          
+          if [ "$all_good" = false ]; then
+            echo ""
+            echo "❌ Skill validation failed. Fix missing files before merging."
+            exit 1
+          fi
+          
+          echo ""
+          echo "✅ All required skill files present. Ready to use."
+
+      - name: Count prompt files
+        run: |
+          prompt_count=$(find prompt/ -name "*.md" 2>/dev/null | wc -l)
+          echo "📋 Prompt files: $prompt_count"
+          if [ "$prompt_count" -lt 5 ]; then
+            echo "⚠️  Warning: Less than 5 prompt files found. Add more design references for better results."
+          fi
